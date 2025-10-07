@@ -56,6 +56,8 @@ const getDesignTokens = (mode: "light" | "dark") => ({
 export function ThemeWrapper({ children }: PropsWithChildren) {
  const { theme, systemTheme, setTheme } = useTheme(); // Get current theme from next-themes
 
+ const [mounted, setMounted] = useState(false);
+
  useEffect(() => {
   const storedTheme = localStorage.getItem("theme");
 
@@ -66,11 +68,18 @@ export function ThemeWrapper({ children }: PropsWithChildren) {
   }
  }, []);
 
+ // ensure we only render MUI theme on the client after next-themes has hydrated
+ useEffect(() => {
+  setMounted(true);
+ }, []);
+
  const resolvedTheme = theme === "system" ? systemTheme : theme;
  const mode = resolvedTheme === "dark" ? "dark" : "light";
 
- // Create MUI theme dynamically
+ // Create MUI theme dynamically (call hook unconditionally to keep hook order stable)
  const muiTheme = useMemo(() => createTheme(getDesignTokens(mode)), [mode]);
+
+ if (!mounted) return null;
 
  return (
   <MUIThemeProvider theme={muiTheme}>

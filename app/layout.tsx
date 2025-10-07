@@ -16,7 +16,7 @@ const publicSans = Public_Sans({
 });
 
 export const metadata: Metadata = {
- title: "Simon | Portfolio",
+ title: "rawrjaaa | Portfolio 2025",
  description: "Welcome to my portfolio",
 };
 

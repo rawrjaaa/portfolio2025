@@ -18,7 +18,7 @@ const config: Config = {
     body: "var(--body-font)",
    },
    colors: {
-    sarba: "#E9967A",
+    sarba: "#ffde59",
    },
   },
  },

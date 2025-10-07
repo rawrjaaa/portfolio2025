@@ -13,77 +13,99 @@ import { useTheme } from "next-themes";
 const Navbar = () => {
  const { theme, setTheme } = useTheme();
  const pathname = usePathname();
- const isHomePage = pathname === "/";
  const [showNavList, setShowNavList] = useState(false);
 
  const toggleNavList = () => setShowNavList(!showNavList);
 
  return (
-  <nav className="flex items-center justify-between space-x-4 z-40">
-   {isHomePage && (
-    <ul
-     className={`none md:flex ${
-      showNavList ? "flex" : "hidden"
-     } fixed h-full text-lg w-full bg-white dark:bg-black justify-center items-center inset-0 md:static z-10 flex-col md:flex-row md:fle space-y-4 md:space-y-0`}>
-     {/* Projects */}
-     {projects.length && (
-      <li className="md:ml-6">
-       <CustomLink href="#projects" onClick={toggleNavList}>
-        Projects
-       </CustomLink>
-      </li>
-     )}
+  <nav className="fixed left-1/2 top-6 transform -translate-x-1/2 z-50 w-full max-w-4xl px-4">
+   <div className="bg-black/70 dark:bg-black/70 backdrop-blur-md rounded-full px-6 py-2 flex items-center justify-between shadow-2xl">
+    {/* Left: logo (use public/next.svg if available) */}
 
-     {/* Skills */}
-     {skills.length && (
-      <li className="md:ml-6">
-       <CustomLink href="#skills" onClick={toggleNavList}>
-        Skills
-       </CustomLink>
+    {/* Center: nav links (hidden on small, shown on md) */}
+    <ul className="hidden md:flex items-center space-x-8 text-white">
+     {projects.length > 0 && (
+      <li>
+       <CustomLink href="#projects">Projects</CustomLink>
       </li>
      )}
-     {/* Experience */}
-     {experience.length && (
-      <li className="md:ml-6">
-       <CustomLink href="#experience" onClick={toggleNavList}>
-        Experience
-       </CustomLink>
+     {skills.length > 0 && (
+      <li>
+       <CustomLink href="#skills">Skills</CustomLink>
       </li>
      )}
-
-     {/* Contact */}
+     {experience.length > 0 && (
+      <li>
+       <CustomLink href="#experience">Experience</CustomLink>
+      </li>
+     )}
      {contact.email && (
-      <li className="md:ml-6">
-       <CustomLink href="#contact" onClick={toggleNavList}>
-        Contact
-       </CustomLink>
+      <li>
+       <CustomLink href="#contact">Contact</CustomLink>
       </li>
      )}
     </ul>
-   )}
 
-   <button
-    type="button"
-    onClick={() => {
-     const newTheme = theme === "dark" ? "light" : "dark";
-     setTheme(newTheme);
-     localStorage.setItem("theme", newTheme);
-    }}
-    className="bg-transparent"
-    aria-label="toggle theme">
-    {theme === "dark" ? <WbSunnyRoundedIcon /> : <Brightness2Icon />}
-   </button>
+    {/* Right: controls */}
+    <div className="flex items-center space-x-3">
+     <button
+      type="button"
+      onClick={() => {
+       const newTheme = theme === "dark" ? "light" : "dark";
+       setTheme(newTheme);
+       localStorage.setItem("theme", newTheme);
+      }}
+      className="text-white bg-transparent p-2 rounded-full"
+      aria-label="toggle theme">
+      {theme === "dark" ? <WbSunnyRoundedIcon /> : <Brightness2Icon />}
+     </button>
 
-   {/* Hamburger Icon */}
-   {isHomePage && (
+    {/* Hamburger icon for mobile (keeps existing behaviour) */}
     <button
      type="button"
      onClick={toggleNavList}
-     className="z-50 md:hidden bg-transparent"
+     className="md:hidden text-white p-2 rounded-full bg-transparent"
      aria-label="toggle navigation">
      {showNavList ? <CloseIcon /> : <MenuIcon />}
     </button>
-   )}
+    </div>
+   </div>
+
+    {/* Mobile full-screen menu (when opened) */}
+    {showNavList && (
+     <div className="fixed inset-0 z-40 bg-black/60 flex flex-col items-center justify-center md:hidden">
+      <ul className="text-2xl space-y-6 text-white text-center">
+        {projects.length > 0 && (
+         <li>
+          <CustomLink href="#projects" onClick={toggleNavList}>
+            Projects
+          </CustomLink>
+         </li>
+        )}
+        {skills.length > 0 && (
+         <li>
+          <CustomLink href="#skills" onClick={toggleNavList}>
+            Skills
+          </CustomLink>
+         </li>
+        )}
+        {experience.length > 0 && (
+         <li>
+          <CustomLink href="#experience" onClick={toggleNavList}>
+            Experience
+          </CustomLink>
+         </li>
+        )}
+        {contact.email && (
+         <li>
+          <CustomLink href="#contact" onClick={toggleNavList}>
+            Contact
+          </CustomLink>
+         </li>
+        )}
+      </ul>
+     </div>
+    )}
   </nav>
  );
 };

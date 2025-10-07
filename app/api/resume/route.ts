@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
     const fileBuffer = readFileSync(filePath);
     
     // Create response with proper headers
-    const response = new NextResponse(fileBuffer, {
+    const response = new NextResponse(new Uint8Array(fileBuffer), {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',

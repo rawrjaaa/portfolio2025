@@ -59,4 +59,70 @@ html {
  .text-balance {
   text-wrap: balance;
  }
+
+ /* hide scrollbar but keep scrollable */
+ .scroll-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+ }
+ .scroll-hide::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+ }
+
+ /* marquee / continuous horizontal scroll */
+ .marquee {
+  overflow: hidden;
+  width: 100%;
+ }
+
+ .marquee-track {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+ }
+
+ /* animate translateX by -50% because the track is duplicated for seamless loop */
+ @keyframes marquee {
+  0% {
+   transform: translateX(0);
+  }
+  100% {
+   transform: translateX(-50%);
+  }
+ }
+
+ .marquee-animate {
+  display: flex;
+  will-change: transform;
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+ }
+
+ /* pause on hover */
+ .marquee:hover .marquee-animate {
+  animation-play-state: paused;
+ }
+
+ /* respect reduced motion */
+ @media (prefers-reduced-motion: reduce) {
+  .marquee-animate {
+   animation: none !important;
+  }
+ }
+}
+
+@layer utilities {
+ /* marquee (continuous horizontal scroll) */
+ .marquee { overflow: hidden; }
+ .marquee-track { display: flex; gap: 1rem; align-items: center; }
+ .marquee-track > * { flex: 0 0 auto; }
+
+ @keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+ }
+
+ .marquee-animate { animation: marquee-scroll linear infinite; }
+ .marquee-animate:hover { animation-play-state: paused; }
 }
