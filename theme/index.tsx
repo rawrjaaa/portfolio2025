@@ -54,24 +54,25 @@ const getDesignTokens = (mode: "light" | "dark") => ({
 });
 
 export function ThemeWrapper({ children }: PropsWithChildren) {
- const { theme, systemTheme, setTheme } = useTheme(); // Get current theme from next-themes
-
+ const { theme, systemTheme, setTheme } = useTheme();
  const [mounted, setMounted] = useState(false);
 
  useEffect(() => {
-  const storedTheme = localStorage.getItem("theme");
-
-  if (!storedTheme) {
-   const defaultTheme = systemTheme || "light";
-   setTheme(defaultTheme);
-   localStorage.setItem("theme", defaultTheme);
-  }
- }, []);
-
- // ensure we only render MUI theme on the client after next-themes has hydrated
- useEffect(() => {
   setMounted(true);
  }, []);
+
+ useEffect(() => {
+  // Pastikan hanya berjalan di client-side
+  if (typeof window !== 'undefined' && mounted) {
+   const storedTheme = localStorage.getItem("theme");
+
+   if (!storedTheme) {
+    const defaultTheme = systemTheme || "light";
+    setTheme(defaultTheme);
+    localStorage.setItem("theme", defaultTheme);
+   }
+  }
+ }, [systemTheme, setTheme, mounted]);
 
  const resolvedTheme = theme === "system" ? systemTheme : theme;
  const mode = resolvedTheme === "dark" ? "dark" : "light";

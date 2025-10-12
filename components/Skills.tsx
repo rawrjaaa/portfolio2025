@@ -19,11 +19,6 @@ const Skills = () => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [duration, setDuration] = useState<number | null>(null);
 
-  if (!skills.length) return null; // ← dipindah ke sini, setelah hooks
-
-  const items = skills.map(parseSkill);
-  const trackItems = [...items, ...items];
-
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
@@ -34,7 +29,12 @@ const Skills = () => {
     const pxPerSec = 80; // speed
     const seconds = Math.max(8, singleWidth / pxPerSec);
     setDuration(seconds);
-  }, [skills.length]);
+  }, []); // Remove skills.length dependency
+
+  if (!skills.length) return null;
+
+  const items = skills.map(parseSkill);
+  const trackItems = [...items, ...items];
 
   return (
     <CustomSection title="Skills" id="skills" className="py-6">
