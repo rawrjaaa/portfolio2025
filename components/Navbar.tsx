@@ -19,10 +19,12 @@ const Navbar = () => {
 
  return (
   <nav className="fixed left-1/2 top-6 transform -translate-x-1/2 z-50 w-full max-w-4xl px-4">
-   <div className="bg-black/70 dark:bg-black/70 backdrop-blur-md rounded-full px-6 py-2 flex items-center justify-between shadow-2xl">
-    {/* Left: logo (use public/next.svg if available) */}
+  <div className="bg-black/70 dark:bg-black/70 backdrop-blur-md rounded-full px-6 py-2 flex items-center justify-between shadow-2xl">
+   {/* Left: logo + nav links (links are left-aligned) */}
+   <div className="flex items-center space-x-6">
+    {/* logo placeholder - keep for alignment */}
+    <div className="w-6 h-6" />
 
-    {/* Center: nav links (hidden on small, shown on md) */}
     <ul className="hidden md:flex items-center space-x-8 text-white">
      {projects.length > 0 && (
       <li>
@@ -45,30 +47,32 @@ const Navbar = () => {
       </li>
      )}
     </ul>
+   </div>
 
-    {/* Right: controls */}
-    <div className="flex items-center space-x-3">
-     <button
-      type="button"
-      onClick={() => {
-       const newTheme = theme === "dark" ? "light" : "dark";
-       setTheme(newTheme);
-       localStorage.setItem("theme", newTheme);
-      }}
-      className="text-white bg-transparent p-2 rounded-full"
-      aria-label="toggle theme">
-      {theme === "dark" ? <WbSunnyRoundedIcon /> : <Brightness2Icon />}
-     </button>
+  {/* Right: controls */}
+  <div className="flex items-center space-x-3">
+   <button
+    type="button"
+    onClick={() => {
+     const newTheme = theme === "dark" ? "light" : "dark";
+     setTheme(newTheme);
+     localStorage.setItem("theme", newTheme);
+    }}
+    className="text-white bg-transparent p-2 rounded-full"
+    aria-label="toggle theme">
+    {theme === "dark" ? <WbSunnyRoundedIcon /> : <Brightness2Icon />}
+   </button>
 
-    {/* Hamburger icon for mobile (keeps existing behaviour) */}
-    <button
-     type="button"
-     onClick={toggleNavList}
-     className="md:hidden text-white p-2 rounded-full bg-transparent"
-     aria-label="toggle navigation">
-     {showNavList ? <CloseIcon /> : <MenuIcon />}
-    </button>
-    </div>
+   {/* Hamburger icon moved to the right next to theme toggle */}
+   <button
+    type="button"
+    onClick={toggleNavList}
+    className="md:hidden text-white p-2 rounded-full bg-transparent"
+    aria-label="toggle navigation"
+   >
+    {showNavList ? <CloseIcon /> : <MenuIcon />}
+   </button>
+  </div>
    </div>
 
     {/* Mobile full-screen menu (when opened) */}

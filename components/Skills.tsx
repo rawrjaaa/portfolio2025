@@ -1,4 +1,7 @@
+"use client";
+
 import uniqid from "uniqid";
+import { useEffect, useRef, useState } from "react";
 import { skills } from "../portfolio";
 import CustomSection from "./ui/CustomSection";
 import Image from "next/image";
@@ -19,20 +22,35 @@ const parseSkill = (s: string) => {
 const Skills = () => {
  if (!skills.length) return null;
 
- // duplicate list for seamless loop
  const items = skills.map(parseSkill);
- const track = [...items, ...items];
+ const trackItems = [...items, ...items];
+
+ const trackRef = useRef<HTMLDivElement | null>(null);
+ const [duration, setDuration] = useState<number | null>(null);
+
+ useEffect(() => {
+  const el = trackRef.current;
+  if (!el) return;
+
+  const totalWidth = el.scrollWidth; // duplicated width
+  const singleWidth = totalWidth / 2;
+
+  const pxPerSec = 80; // speed
+  const seconds = Math.max(8, singleWidth / pxPerSec);
+  setDuration(seconds);
+ }, [skills.length]);
 
  return (
   <CustomSection title="Skills" id="skills" className="py-6">
    <div className="marquee">
     <div
+     ref={trackRef}
      className="marquee-track marquee-animate"
-     style={{ animationDuration: `${Math.max(20, items.length * 4)}s` }}
+     style={duration ? { animationDuration: `${duration}s` } : {}}
     >
-     {track.map((skill) => (
+     {trackItems.map((skill, idx) => (
       <div
-       key={uniqid()}
+       key={`${skill.name}-${idx}`}
        className="flex items-center gap-3 dark:bg-white/5 border border-[#ffde59] rounded-2xl px-10 py-10 min-w-[220px]"
       >
        {skill.logo ? (

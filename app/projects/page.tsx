@@ -3,7 +3,9 @@
 import React, { useState, useMemo } from "react";
 import uniqid from "uniqid";
 import { projects } from "../../portfolio";
+import certificates from "../../certificates";
 import ProjectContainer from "../../components/ProjectContainer";
+import CertificateContainer from "../../components/CertificateContainer";
 import CustomSection from "../../components/ui/CustomSection";
 
 const CATEGORIES: { id: string; label: string }[] = [
@@ -12,6 +14,7 @@ const CATEGORIES: { id: string; label: string }[] = [
  { id: "ui-ux", label: "UI / UX" },
  { id: "ilustrasi", label: "Ilustrasi" },
  { id: "competition", label: "Competition" },
+ { id: "certificate", label: "Certificate" },
 ];
 
 const ProjectsPage = () => {
@@ -19,7 +22,13 @@ const ProjectsPage = () => {
 
  const filtered = useMemo(() => {
   if (active === "all") return projects;
+  if (active === "certificate") return [];
   return projects.filter((p) => p.category === active);
+ }, [active]);
+
+ const filteredCerts = useMemo(() => {
+  if (active !== "certificate") return [];
+  return certificates;
  }, [active]);
 
  return (
@@ -40,11 +49,17 @@ const ProjectsPage = () => {
     </div>
    </div>
 
-   <div className="max-w-7xl mx-auto grid grid-cols-1 gap-8 sm:grid-cols-auto-fit md:grid-cols-2 lg:grid-cols-3">
-    {filtered.map((project) => (
-     <ProjectContainer key={uniqid()} project={project} />
-    ))}
-   </div>
+    <div className="max-w-7xl mx-auto grid grid-cols-1 gap-8 sm:grid-cols-auto-fit md:grid-cols-2 lg:grid-cols-3">
+     {active === "certificate" ? (
+      filteredCerts.map((c) => (
+        <CertificateContainer key={uniqid()} cert={c} />
+      ))
+     ) : (
+      filtered.map((project) => (
+        <ProjectContainer key={uniqid()} project={project} />
+      ))
+     )}
+    </div>
   </CustomSection>
  );
 };
