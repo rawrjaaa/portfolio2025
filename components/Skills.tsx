@@ -6,10 +6,6 @@ import { skills } from "../portfolio";
 import CustomSection from "./ui/CustomSection";
 import Image from "next/image";
 
-// Skill string format supported:
-// - "Name" (simple)
-// - "Name|80%|/logos/logo.png" (with percentage and logo path)
-
 const parseSkill = (s: string) => {
  const parts = s.split("|");
  return {

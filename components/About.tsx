@@ -75,17 +75,21 @@ const About = () => {
     >
   {/* Use a fallback <img> if next/image fails (helps diagnose 404/optimizer issues) */}
   {imgError ? (
-   <img src="/profile-pic.png" alt="profile picture" className="object-contain w-full h-full" />
-  ) : (
-   <Image
+  <>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/profile-pic.png" alt="profile picture" className="object-contain w-full h-full" />
+  </>
+) : (
+  <Image
     src="/profile-pic.png"
     alt="profile picture"
     width={512}
     height={756}
     className="object-contain w-full h-full"
     onError={() => setImgError(true)}
-   />
-  )}
+  />
+)}
+
      </motion.div>
    </div>
    </div>
