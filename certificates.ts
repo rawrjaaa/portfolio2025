@@ -5,14 +5,14 @@ const certificates = [
     title: "UI/UX Design Certificate",
     penyelenggara: "Some Institute",
     date: "2024-05",
-    image: "/certs/uiux.png",
+    image: "",
     id: "ui-ux",
   },
   {
     title: "Photoshop Advanced",
     penyelenggara: "Adobe",
     date: "2023-11",
-    image: "/certs/photoshop.png",
+    image: "",
     id: "design-grafis",
   },
 ];
