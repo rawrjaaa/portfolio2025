@@ -1,28 +1,62 @@
 import { NextRequest, NextResponse } from 'next/server';
-import path from 'path';
-import { readFileSync } from 'fs';
+import { readFile, access } from 'fs/promises';
+import { join } from 'path';
+import { constants } from 'fs';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
-    // Get the resume file path
-    const filePath = path.join(process.cwd(), 'private', 'documents', 'resume_en.pdf');
+    // Path ke file resume Anda
+    const resumePath = join(process.cwd(), 'private', 'documents', 'Resume_Aditya.pdf');
     
-    // Read the file
-    const fileBuffer = readFileSync(filePath);
+    // Cek apakah file ada
+    await access(resumePath, constants.F_OK);
     
-    // Create response with proper headers
-    const response = new NextResponse(new Uint8Array(fileBuffer), {
+    // Baca file
+    const fileBuffer = await readFile(resumePath);
+    
+    // Return file sebagai response
+    return new NextResponse(fileBuffer, {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': 'inline; filename="Simon_Paillassa_Resume.pdf"',
-        'Cache-Control': 'public, max-age=31536000', // Cache for 1 year
+        'Content-Disposition': 'inline; filename="Resume_Aditya.pdf"',
+        'Cache-Control': 'public, max-age=31536000',
+        'Content-Length': fileBuffer.length.toString(),
       },
     });
-    
-    return response;
   } catch (error) {
-    console.error('Error serving resume:', error);
-    return new NextResponse('Resume not found', { status: 404 });
+    console.error('Error reading resume file:', error);
+    console.error('Attempted path:', join(process.cwd(), 'private', 'documents', 'Resume_Aditya.pdf'));
+    
+    // Cek berbagai kemungkinan nama file
+    const alternativePaths = [
+      join(process.cwd(), 'private', 'documents', 'Resume Aditya.pdf'),
+      join(process.cwd(), 'private', 'documents', 'resume_aditya.pdf'),
+      join(process.cwd(), 'private', 'documents', 'resume_en.pdf'),
+    ];
+    
+    for (const altPath of alternativePaths) {
+      try {
+        await access(altPath, constants.F_OK);
+        console.log('Found alternative file at:', altPath);
+        break;
+      } catch {
+        // File tidak ada
+      }
+    }
+    
+    return new NextResponse(
+      JSON.stringify({ 
+        error: 'Resume not found',
+        message: 'The resume file could not be found on the server.',
+        attempted_path: resumePath 
+      }), 
+      { 
+        status: 404,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
+    );
   }
-} 
+}

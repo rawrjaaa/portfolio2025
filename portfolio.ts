@@ -10,7 +10,7 @@ const about = {
  role: "Indie Game Developer | UI/UX Designer | Digital Illustrator",
  description:
   "Hi Everyone! I’m a Computer Science student majoring in Informatics Engineering at Brawijaya University. I started learning Coding and UI/UX Design about a year ago. My interest in Digital Illustration began in 2018 when I was in Primary School, and my passion for Game Development started in 2021 when I was in Junior High School",
- resume: "/api/resume",
+ resume: "/Resume_Aditya.pdf", // Path langsung ke file di public folder
  social: {
   linkedin: "https://www.linkedin.com/in/aditya-rajadana-76651a30b/",
   github: "https://github.com/rawrjaaa",

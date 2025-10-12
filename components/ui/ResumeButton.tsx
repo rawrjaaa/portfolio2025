@@ -8,33 +8,9 @@ interface ResumeButtonProps {
 }
 
 const ResumeButton = ({ resumeUrl, className }: ResumeButtonProps) => {
-  const handleResumeClick = async () => {
-    try {
-      // Fetch the resume from our API
-      const response = await fetch(resumeUrl);
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch resume');
-      }
-
-      // Get the blob data
-      const blob = await response.blob();
-      
-      // Create a blob URL
-      const blobUrl = URL.createObjectURL(blob);
-      
-      // Open in new tab
-      window.open(blobUrl, '_blank');
-      
-      // Clean up the blob URL after a short delay
-      setTimeout(() => {
-        URL.revokeObjectURL(blobUrl);
-      }, 1000);
-    } catch (error) {
-      console.error('Error opening resume:', error);
-      // Fallback: try to open the API endpoint directly
-      window.open(resumeUrl, '_blank');
-    }
+  const handleResumeClick = () => {
+    // Langsung buka file tanpa fetch/blob processing
+    window.open(resumeUrl, '_blank');
   };
 
   return (
@@ -49,4 +25,4 @@ const ResumeButton = ({ resumeUrl, className }: ResumeButtonProps) => {
   );
 };
 
-export default ResumeButton; 
+export default ResumeButton;
