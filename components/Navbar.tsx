@@ -26,30 +26,33 @@ const Navbar = () => {
     <div className="w-6 h-6" />
 
     <ul className="hidden md:flex items-center space-x-8 text-white">
-     {projects.length > 0 && (
+     {pathname !== "/" ? (
       <li>
        <CustomLink href="/">Home</CustomLink>
       </li>
-     )}
-     {projects.length > 0 && (
-      <li>
-       <CustomLink href="#projects">Projects</CustomLink>
-      </li>
-     )}
-     {skills.length > 0 && (
-      <li>
-       <CustomLink href="#skills">Skills</CustomLink>
-      </li>
-     )}
-     {experience.length > 0 && (
-      <li>
-       <CustomLink href="#experience">Experience</CustomLink>
-      </li>
-     )}
-     {contact.email && (
-      <li>
-       <CustomLink href="#contact">Contact</CustomLink>
-      </li>
+     ) : (
+      <>
+       {projects.length > 0 && (
+        <li>
+         <CustomLink href="#projects">Projects</CustomLink>
+        </li>
+       )}
+       {skills.length > 0 && (
+        <li>
+         <CustomLink href="#skills">Skills</CustomLink>
+        </li>
+       )}
+       {experience.length > 0 && (
+        <li>
+         <CustomLink href="#experience">Experience</CustomLink>
+        </li>
+       )}
+       {contact.email && (
+        <li>
+         <CustomLink href="#contact">Contact</CustomLink>
+        </li>
+       )}
+      </>
      )}
     </ul>
    </div>
@@ -84,33 +87,43 @@ const Navbar = () => {
     {showNavList && (
      <div className="fixed inset-0 z-40 bg-black/60 flex flex-col items-center justify-center md:hidden">
       <ul className="text-2xl space-y-6 text-white text-center">
-        {projects.length > 0 && (
+        {pathname !== "/" ? (
          <li>
-          <CustomLink href="#projects" onClick={toggleNavList}>
-            Projects
+          <CustomLink href="/" onClick={toggleNavList}>
+            Home
           </CustomLink>
          </li>
-        )}
-        {skills.length > 0 && (
-         <li>
-          <CustomLink href="#skills" onClick={toggleNavList}>
-            Skills
-          </CustomLink>
-         </li>
-        )}
-        {experience.length > 0 && (
-         <li>
-          <CustomLink href="#experience" onClick={toggleNavList}>
-            Experience
-          </CustomLink>
-         </li>
-        )}
-        {contact.email && (
-         <li>
-          <CustomLink href="#contact" onClick={toggleNavList}>
-            Contact
-          </CustomLink>
-         </li>
+        ) : (
+         <>
+          {projects.length > 0 && (
+           <li>
+            <CustomLink href="#projects" onClick={toggleNavList}>
+              Projects
+            </CustomLink>
+           </li>
+          )}
+          {skills.length > 0 && (
+           <li>
+            <CustomLink href="#skills" onClick={toggleNavList}>
+              Skills
+            </CustomLink>
+           </li>
+          )}
+          {experience.length > 0 && (
+           <li>
+            <CustomLink href="#experience" onClick={toggleNavList}>
+              Experience
+            </CustomLink>
+           </li>
+          )}
+          {contact.email && (
+           <li>
+            <CustomLink href="#contact" onClick={toggleNavList}>
+              Contact
+            </CustomLink>
+           </li>
+          )}
+         </>
         )}
       </ul>
      </div>
