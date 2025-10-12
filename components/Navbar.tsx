@@ -28,6 +28,11 @@ const Navbar = () => {
     <ul className="hidden md:flex items-center space-x-8 text-white">
      {projects.length > 0 && (
       <li>
+       <CustomLink href="/">Home</CustomLink>
+      </li>
+     )}
+     {projects.length > 0 && (
+      <li>
        <CustomLink href="#projects">Projects</CustomLink>
       </li>
      )}
